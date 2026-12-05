@@ -1,0 +1,14 @@
+Dépose tes images dans ce dossier, avec exactement ces noms (en .jpg) :
+
+  entete.jpg      -> fond de l'en-tête, derrière le titre (grand format paysage, ex. 1920x1080)
+  songes.jpg      -> carte « Songes » (paysage, ex. 800x500)
+  donjons.jpg     -> carte « Donjons et succès » (paysage, ex. 800x500)
+  missions.jpg    -> carte « Missions de guilde » (paysage, ex. 800x500)
+  coffre.jpg      -> section « Coffre de guilde » (paysage, ex. 800x400)
+  passages.jpg    -> bandeau de la section « Passages » (très large, ex. 1600x300)
+  galerie-1.jpg à galerie-9.jpg -> section « La galerie » (elle n'apparaît que s'il y a au moins une image)
+
+Une image absente ? Le site affiche à la place l'illustration par défaut, rien ne casse.
+Les images s'affichent quand le site est ouvert depuis un hébergeur (GitHub Pages, Netlify...)
+ou en local avec un petit serveur. Ouvrir index.html par double-clic marche aussi pour les images,
+mais la médaille 3D a besoin d'internet (elle charge la bibliothèque three.js).

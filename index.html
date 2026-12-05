@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guilde La Menace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion : site vitrine d'une guilde de jeu, sobre et assuré
+   IDEA   le blason de guilde forgé en 3D, qui tourne et s'assemble quand on fait défiler
+   PICTURE grand emblème 3D (bouclier + M extrudé + éclats en orbite) à droite du titre
+   COLOUR fond nuit #0b0c10 fixe, encre #eef0f5, rouge Menace #23d5c4, acier #8a93a6
+   TYPE   Chakra Petch 700 pour les titres, Inter pour le texte
+   LAYOUT 1er écran : titre et chiffres à gauche, emblème à droite ; mobile : titre, emblème, chiffres */
+:root{color-scheme:dark;--bg:#0b0c10;--bg2:#12141a;--line:#232733;--ink:#eef0f5;--soft:#a7aebd;--red:#23d5c4;--steel:#8a93a6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Chakra Petch",Inter,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:20px}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--soft);font-size:17px;max-width:62ch}
+.slot{position:relative;overflow:hidden;background:#0f1117}
+.slot>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.slot>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.brand{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand img{width:36px;height:36px;display:block}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto}
+.links a{text-decoration:none;color:var(--soft);font-weight:500;padding:8px 0}
+.links a:hover,.links a:focus-visible{color:var(--ink)}
+a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.join{background:var(--red);color:#0b0c10;text-decoration:none;font-weight:700;padding:10px 16px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.join:hover{background:#5ee6d8}
+@media(max-width:860px){.nav .wrap{gap:10px 12px}.brand{font-size:18px}.brand img{width:30px;height:30px}.join{padding:8px 12px;font-size:14px;min-height:40px}.nav .join{margin-left:auto}.links{margin-left:0;order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:18px;padding-bottom:2px}.links::-webkit-scrollbar{display:none}.links a{flex:none;padding:6px 0}}
+</style>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#top"><img src="logo.webp" alt="">La Menace</a>
+  <nav class="links" aria-label="Sections">
+    <a href="#guilde">La guilde</a><a href="#activites">Activités</a><a href="#coffre">Coffre</a><a href="#passages">Passages</a><a href="#rangs">Rangs</a><a href="#staff">Staff</a><a href="#regles">Règles</a>
+  </nav>
+  <a class="join" href="https://discord.gg/6QFvc666xj">Rejoindre le Discord</a>
+</div></header>
+
+<style>
+.hero{position:relative;border-bottom:1px solid var(--line);background:radial-gradient(60% 70% at 72% 45%,#0b2a29 0%,var(--bg) 70%);overflow:hidden}
+.herobg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28;filter:saturate(.8)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+#bg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center;min-height:min(86svh,820px)}
+.hero h1{font-size:clamp(56px,9vw,120px);line-height:.92}
+.hero h1 span{display:block;color:var(--red)}
+.tag{margin-top:22px;font-size:18px;color:var(--soft);max-width:34ch}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:36px;background:var(--line);border:1px solid var(--line)}
+.stats div{background:var(--bg2);padding:16px 14px}
+.stats b{display:block;font-family:"Chakra Petch",sans-serif;font-size:clamp(24px,3vw,34px);line-height:1;white-space:nowrap}
+.stats small{color:var(--soft);font-size:13px}
+.fig{position:relative;min-height:440px;height:100%}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fig .fallback{position:absolute;inset:0;display:grid;place-items:center}
+.fig .fallback img{width:min(70%,340px);height:auto}
+.hint{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--steel);white-space:nowrap;pointer-events:none;background:color-mix(in srgb,var(--bg) 70%,transparent);padding:4px 10px}
+.hint{transition:opacity .6s}
+.fig canvas{cursor:grab;touch-action:pan-y}
+.fig.grab canvas{cursor:grabbing}
+@media(max-width:980px){.hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0;padding-block:8px}.fig{min-height:min(360px,90vw);order:2}.hero .txt{display:contents}.hero h1{order:1}.tag{order:1}.stats{order:3;grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="hero band" id="top"><img class="herobg" src="images/entete.jpg" alt="" onerror="this.remove()"><canvas id="bg" aria-hidden="true"></canvas><div class="wrap">
+  <div class="txt">
+    <h1>La <span>Menace</span></h1>
+    <p class="tag">Guilde PvM du serveur Dakal, tournée vers les Songes, les succès et l'entraide.</p>
+    <div class="stats">
+      <div><b>20</b><small>Niveau de guilde</small></div>
+      <div><b>Dakal</b><small>Serveur</small></div>
+      <div><b>176</b><small>Membres en guilde</small></div>
+      <div><b>PvM</b><small>Songes et donjons</small></div>
+    </div>
+  </div>
+  <div class="fig" id="fig">
+    <div class="fallback" id="fallback" aria-hidden="true">
+      <img src="logo.webp" alt="" width="320" height="320">
+    </div>
+    <canvas id="c" aria-label="Emblème 3D de la guilde La Menace"></canvas>
+    <span class="hint" id="hint">Clique et fais glisser le blason pour le lancer</span>
+  </div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.vals{display:grid;gap:14px;margin-top:28px}
+.val{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.val svg{width:44px;height:44px}
+.val p{color:var(--soft)}
+.goals{background:var(--bg2);border:1px solid var(--line);padding:clamp(20px,3vw,32px)}
+.goals ol{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:0}
+.goals li{display:grid;grid-template-columns:56px minmax(0,1fr);align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.goals li b{font-family:"Chakra Petch",sans-serif;font-size:28px;color:var(--red);line-height:1}
+.goals li span{font-weight:600}
+.goals li small{display:block;color:var(--soft);font-weight:400}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="guilde"><div class="wrap two">
+  <div>
+    <h2>Un vrai foyer d'aventuriers</h2>
+    <p class="lead" style="margin-top:16px">L'entraide est au cœur de La Menace : on joue solidaire, fair-play, et on se soutient pour avancer ensemble. L'essentiel reste de prendre du plaisir à jouer.</p>
+    <div class="vals">
+      <div class="val"><svg viewBox="0 0 44 44"><rect x="2" y="2" width="40" height="40" fill="#1a1d26" stroke="#232733"/><path d="M12 24l6 6 14-16" stroke="#23d5c4" stroke-width="4" fill="none"/></svg><div><h3>Entraide</h3><p>Donjons, succès, stuff : quelqu'un est toujours là pour donner un coup de main.</p></div></div>
+      <div class="val"><svg viewBox="0 0 44 44"><rect x="2" y="2" width="40" height="40" fill="#1a1d26" stroke="#232733"/><circle cx="22" cy="22" r="10" stroke="#23d5c4" stroke-width="4" fill="none"/><circle cx="22" cy="22" r="3" fill="#eef0f5"/></svg><div><h3>Fair-play</h3><p>Respect entre membres, en jeu comme sur le Discord.</p></div></div>
+      <div class="val"><svg viewBox="0 0 44 44"><rect x="2" y="2" width="40" height="40" fill="#1a1d26" stroke="#232733"/><path d="M22 10l3.5 8 8.5.8-6.4 5.6 2 8.4L22 28.4 14.4 32.8l2-8.4L10 18.8l8.5-.8z" fill="#23d5c4"/></svg><div><h3>Plaisir de jeu</h3><p>On avance à son rythme, sans pression, mais avec des objectifs clairs.</p></div></div>
+    </div>
+  </div>
+  <div class="goals">
+    <h3>Les objectifs de la guilde</h3>
+    <ol>
+      <li><b>200</b><span>Atteindre le niveau 200<small>Le premier cap pour tout le monde</small></span></li>
+      <li><b>6</b><span>Obtenir les 6 primordiaux<small>La quête de toute une vie de guilde</small></span></li>
+      <li><b>100</b><span>Alignement 100 pour tous<small>Ange ou démon, à fond</small></span></li>
+      <li><b>THL</b><span>Explorer le contenu très haut niveau<small>End game, Songes et donjons de fin de jeu</small></span></li>
+    </ol>
+  </div>
+</div></section>
+
+<style>
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.act{background:var(--bg2);border:1px solid var(--line);padding:24px;display:grid;gap:12px;align-content:start}
+.act-img{height:160px}
+.act p{color:var(--soft)}
+.act.hot{border-color:var(--red)}
+.when{display:flex;flex-wrap:wrap;gap:8px}
+.when span{border:1px solid var(--line);padding:4px 10px;font-size:14px;white-space:nowrap}
+@media(max-width:900px){.acts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="activites" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
+  <h2>Ce qu'on fait ensemble</h2>
+  <p class="lead" style="margin-top:14px">Le cœur de la guilde, c'est le PvM : Songes en priorité, donjons et chasse aux succès. La contribution de chacun finance les bonus et les raids de guilde.</p>
+  <div class="acts">
+    <article class="act">
+      <div class="slot act-img"><svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2a29"/><stop offset="1" stop-color="#0f1117"/></linearGradient></defs><rect width="300" height="120" fill="url(#g1)"/><g fill="#23d5c4"><circle cx="70" cy="62" r="18" opacity=".25"/><circle cx="150" cy="50" r="26" opacity=".4"/><circle cx="230" cy="66" r="16" opacity=".25"/></g><path d="M150 26l14 24-14 24-14-24z" fill="#eef0f5"/><path d="M150 26l14 24h-28z" fill="#23d5c4"/></svg><img src="images/songes.jpg" alt="" onerror="this.remove()"></div>
+      <h3>Songes</h3>
+      <p>Notre activité principale : on monte les paliers en équipe, on se partage les compos et on enchaîne les runs.</p>
+      <div class="when"><span>Activité n° 1</span><span>En équipe</span></div>
+    </article>
+    <article class="act">
+      <div class="slot act-img"><svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice"><rect width="300" height="120" fill="#0f1117"/><g fill="#1a1d26" stroke="#232733"><rect x="40" y="40" width="60" height="60"/><rect x="120" y="22" width="60" height="78"/><rect x="200" y="50" width="60" height="50"/></g><path d="M120 22h60l-30-18z" fill="#23d5c4"/><rect x="140" y="70" width="20" height="30" fill="#23d5c4"/></svg><img src="images/donjons.jpg" alt="" onerror="this.remove()"></div>
+      <h3>Donjons et succès</h3>
+      <p>Succès monstres, donjons, dimensions, événements : chaque palier débloque un rang dédié sur le Discord.</p>
+      <div class="when"><span>Bonus de drop un samedi sur deux</span></div>
+    </article>
+    <article class="act">
+      <div class="slot act-img"><svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice"><rect width="300" height="120" fill="#0f1117"/><rect x="104" y="18" width="92" height="88" fill="#1a1d26" stroke="#232733"/><path d="M104 18h92v14h-92z" fill="#23d5c4"/><g stroke="#eef0f5" stroke-width="3" fill="none"><path d="M118 50l6 6 10-12"/><path d="M118 72l6 6 10-12"/></g><g fill="#8a93a6"><rect x="144" y="48" width="40" height="6"/><rect x="144" y="70" width="32" height="6"/><rect x="144" y="90" width="36" height="6"/></g><rect x="118" y="88" width="16" height="10" fill="none" stroke="#23d5c4" stroke-width="3"/></svg><img src="images/missions.jpg" alt="" onerror="this.remove()"></div>
+      <h3>Missions de guilde</h3>
+      <p>On s'organise pour boucler les missions de guilde ensemble : chaque objectif rempli fait progresser La Menace.</p>
+      <div class="when"><span>En groupe</span><span>Rang Menace : succès « Missionnaire »</span></div>
+    </article>
+  </div>
+</div></section>
+
+<style>
+.chest{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.loan{margin-top:20px;display:grid;gap:10px}
+.side-img{height:200px;margin-top:22px;border:1px solid var(--line)}
+.loan p{color:var(--soft)}
+.loan b{color:var(--ink)}
+.items{width:100%;border-collapse:collapse;background:var(--bg2);border:1px solid var(--line)}
+.items th,.items td{padding:12px 16px;border-top:1px solid var(--line);text-align:left}
+.items th{color:var(--soft);font-weight:500;font-size:14px;border-top:0}
+.items td:nth-child(2),.items th:nth-child(2){text-align:right;white-space:nowrap}
+.items td:last-child,.items th:last-child{text-align:right;white-space:nowrap;font-family:"Chakra Petch",sans-serif;font-weight:700}
+@media(max-width:760px){.chest{grid-template-columns:minmax(0,1fr)}.items th,.items td{padding:10px 8px;font-size:14px}}
+.scroll{overflow-x:auto}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 12px;text-align:right}.stack td::before{content:attr(data-l);color:var(--soft);text-align:left}.stack td:first-child{display:block;text-align:left}.stack td:first-child::before{content:none}}
+</style>
+<section class="band" id="coffre"><div class="wrap chest">
+  <div>
+    <h2>Le coffre de guilde</h2>
+    <p class="lead" style="margin-top:14px">Le staff et le lead ont investi dans un coffre pour faciliter l'aventure de tous. Besoin d'une panoplie pour un passage ? On te la prête.</p>
+    <div class="slot side-img"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice"><rect width="400" height="200" fill="#0f1117"/><rect x="140" y="70" width="120" height="90" fill="#1a1d26" stroke="#23d5c4" stroke-width="3"/><path d="M140 70q60-50 120 0" fill="#1a1d26" stroke="#23d5c4" stroke-width="3"/><rect x="190" y="100" width="20" height="24" fill="#23d5c4"/></svg><img src="images/coffre.jpg" alt="" onerror="this.remove()"></div>
+    <div class="loan">
+      <p><b>Comment ça marche :</b> écris à un membre du staff ou du lead, qui te prête l'objet contre une caution un peu supérieure à sa valeur. Tes kamas te sont rendus au retour.</p>
+      <p><b>À rendre avant ta déconnexion</b>, pour que tout le monde puisse en profiter. N'importe quel membre du staff ou de l'élite peut te rendre ta caution.</p>
+    </div>
+  </div>
+  <div style="overflow-x:auto">
+    <table class="items">
+      <thead><tr><th>Objet</th><th>Qté</th><th>Valeur</th></tr></thead>
+      <tbody id="chestRows"></tbody>
+    </table>
+  </div>
+</div></section>
+
+<style>
+.pass{width:100%;border-collapse:collapse;margin-top:28px;background:var(--bg2);border:1px solid var(--line)}
+.pass th,.pass td{padding:13px 16px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.pass th{color:var(--soft);font-weight:500;font-size:14px;border-top:0}
+.pass td.k{text-align:right;white-space:nowrap;font-family:"Chakra Petch",sans-serif;font-weight:700}
+.pass td.g{color:var(--red)}
+.pass th.k{text-align:right}
+.pass small{display:block;color:var(--soft);font-size:13px}
+.banner{height:clamp(140px,22vw,220px);margin-top:28px;border:1px solid var(--line)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.finder{margin-top:20px;background:var(--bg);border:1px solid var(--line);padding:16px;display:grid;gap:14px}
+.f-row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.f-q{flex:1 1 320px;position:relative;display:block}
+.sug{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:5;list-style:none;margin:0;padding:6px;background:var(--bg2);border:1px solid var(--steel);box-shadow:0 12px 30px rgba(0,0,0,.45);max-height:340px;overflow:auto}
+.sug li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;cursor:pointer;min-height:44px}
+.sug li[aria-selected=true],.sug li:hover{background:color-mix(in srgb,var(--red) 16%,transparent)}
+.sug li span{font-weight:600;overflow-wrap:anywhere}
+.sug li em{font-style:normal;font-size:12px;color:var(--soft);white-space:nowrap;border:1px solid var(--line);padding:2px 8px}
+.sug li small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.picked{display:flex;flex-wrap:wrap;gap:8px;margin-top:-4px}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:4px 6px 4px 12px;background:var(--red);color:#0b0c10;font-weight:600;font-size:14px;border:0;cursor:pointer;font-family:inherit}
+.pill i{font-style:normal;display:grid;place-items:center;width:24px;height:24px;background:rgba(0,0,0,.15)}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;margin-top:16px}
+.dcard{background:var(--bg);border:1px solid var(--line);display:grid;align-content:start}
+.dcard header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.dcard h3{font-size:19px}
+.dcard header small{color:var(--soft);font-size:13px;white-space:nowrap}
+.dcard header small b{color:var(--red);font-family:"Chakra Petch",sans-serif;font-size:16px}
+.fx{padding:14px 18px;display:grid;gap:8px;border-top:1px solid var(--line)}
+.fx:first-of-type{border-top:0}
+.fx .tg{display:flex;flex-wrap:wrap;gap:6px}
+.fx .tg span{font-size:12px;padding:2px 8px;border:1px solid var(--line);color:var(--soft)}
+.fx .ln{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.fx .who{font-size:14px;color:var(--soft)}
+.fx .who b{color:var(--ink);font-weight:600}
+.fx .pr{display:flex;gap:14px;align-items:baseline;white-space:nowrap}
+.fx .pr s{text-decoration:none;color:var(--soft);font-size:13px}
+.fx .pr b{font-family:"Chakra Petch",sans-serif;font-size:20px;color:var(--red)}
+.fx .pr b.off{color:var(--ink)}
+.f-q svg{position:absolute;left:14px;top:50%;width:20px;height:20px;transform:translateY(-50%);color:var(--steel)}
+.finder input[type=search],.finder select{width:100%;min-height:46px;background:var(--bg2);color:var(--ink);border:1px solid var(--line);font:inherit;font-size:16px;padding:10px 12px}
+.finder input[type=search]{padding-left:44px}
+.finder input:focus-visible,.finder select:focus-visible,.finder button:focus-visible,.chip:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.f-sel{flex:0 1 200px;display:grid;gap:4px}
+.f-sel span,.f-budget span{font-size:13px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:38px;padding:6px 14px;background:var(--bg2);color:var(--soft);border:1px solid var(--line);font:inherit;font-size:14px;cursor:pointer}
+.chip:hover{color:var(--ink);border-color:var(--steel)}
+.chip[aria-pressed=true]{background:var(--red);color:#0b0c10;border-color:var(--red);font-weight:600}
+.f-row3{align-items:center;justify-content:space-between}
+.f-budget{flex:1 1 260px;display:grid;gap:6px}
+.f-budget b{color:var(--ink);white-space:nowrap}
+.f-budget input{width:100%;accent-color:var(--red);height:28px}
+.f-tog{display:flex;gap:10px;align-items:center;cursor:pointer;font-size:15px;min-height:44px}
+.f-tog input{width:20px;height:20px;accent-color:var(--red);flex:none}
+.f-reset{min-height:44px;padding:8px 16px;background:transparent;color:var(--ink);border:1px solid var(--line);font:inherit;cursor:pointer}
+.f-reset:hover{border-color:var(--steel)}
+.f-count{margin:16px 0 0;color:var(--soft);font-size:15px}
+.f-count b{color:var(--ink)}
+.f-empty{margin-top:16px;padding:28px;border:1px dashed var(--line);color:var(--soft);text-align:center}
+.f-empty b{display:block;color:var(--ink);margin-bottom:4px}
+.pass mark{background:color-mix(in srgb,var(--red) 35%,transparent);color:inherit;padding:0 1px}
+.pass td.dim{color:var(--soft);font-weight:500}
+@media(max-width:600px){.f-sel{flex:1 1 calc(50% - 6px)}.f-row3{display:grid}}
+@media(max-width:600px){.pass td{border-top:0;padding:2px 14px;font-size:15px}.pass tr{border-top:1px solid var(--line);padding-block:12px}.pass tr:first-child{border-top:0}.pass td:first-child{padding-bottom:6px}}
+</style>
+<section class="band" id="passages" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
+  <h2>Passages de donjons</h2>
+  <p class="lead" style="margin-top:14px"><span id="pstat">11 donjons, 16 formules de succès</span> : nos passeurs t'emmènent au bout, succès compris. Les membres de La Menace profitent d'un tarif réduit.</p>
+  <div class="slot banner"><svg viewBox="0 0 1200 220" preserveAspectRatio="xMidYMid slice"><rect width="1200" height="220" fill="#0f1117"/><g fill="#1a1d26" stroke="#232733"><path d="M520 220V90q80-70 160 0v130z"/><rect x="380" y="120" width="100" height="100"/><rect x="720" y="110" width="100" height="110"/></g><path d="M560 220v-90q40-34 80 0v90z" fill="#23d5c4" opacity=".55"/></svg><img src="images/passages.jpg" alt="" onerror="this.remove()"></div>
+  <form class="finder" id="finder" role="search" onsubmit="return false">
+    <div class="f-row">
+      <label class="f-q"><span class="sr">Rechercher</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2"/></svg>
+        <input id="fq" type="search" placeholder="Cherche un donjon, un passeur ou un succès" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="fsug" aria-autocomplete="list">
+        <ul class="sug" id="fsug" role="listbox" hidden></ul>
+      </label>
+      <label class="f-sel"><span>Passeur</span><select id="fp"><option value="">Tous</option></select></label>
+      <label class="f-sel"><span>Trier par</span><select id="fs"><option value="pa">Prix croissant</option><option value="pd">Prix décroissant</option><option value="az">Donjon A → Z</option></select></label>
+    </div>
+    <div class="f-row f-row2">
+      <div class="chips" id="fc" aria-label="Filtrer par succès"></div>
+    </div>
+    <div class="f-row f-row3">
+      <label class="f-budget"><span>Budget max : <b id="fbv">illimité</b></span><input id="fb" type="range" min="0" max="10" step="1" value="10"></label>
+      <label class="f-tog"><input id="fg" type="checkbox" checked><span>Je suis membre de La Menace (tarif guilde)</span></label>
+      <button type="button" class="f-reset" id="fr">Réinitialiser</button>
+    </div>
+  </form>
+  <div class="picked" id="fpk"></div>
+  <p class="f-count" id="fn" aria-live="polite"></p>
+  <div class="dgrid" id="passRows"></div>
+  <div class="f-empty" id="fe" hidden><b>Aucun passage ne correspond.</b> Retire un filtre ou augmente ton budget.</div>
+  <p class="note">Pour réserver un passage, contacte le passeur en jeu ou sur le Discord.</p>
+</div></section>
+
+<style>
+.ladder{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin-top:32px;counter-reset:r}
+.rk{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.rk .n{font-family:"Chakra Petch",sans-serif;font-size:22px;color:var(--steel);text-align:right}
+.rk h3{font-size:19px}
+.rk p{color:var(--soft);font-size:15px}
+.rk.top .n{color:var(--red)}
+.note{margin-top:24px;color:var(--soft);font-size:15px}
+@media(max-width:760px){.ladder{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="rangs"><div class="wrap">
+  <h2>Les rangs PvM</h2>
+  <p class="lead" style="margin-top:14px">Chaque rang récompense un vrai accomplissement. On postule soi-même sur le Discord, avec une capture qui le prouve.</p>
+  <div class="ladder" id="ladder"></div>
+  <p class="note">Pour postuler : ouvre un post dans le salon rangs-guilde du Discord avec ton screen justificatif.</p>
+</div></section>
+
+<style>
+.staff{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:32px}
+.card{background:var(--bg2);border:1px solid var(--line);padding:22px;display:grid;gap:14px;justify-items:start}
+.av{width:64px;height:64px;display:grid;place-items:center;font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:26px;color:var(--bg);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.role{font-size:14px;color:var(--soft)}
+.hier{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.hier li{background:var(--bg);padding:16px 18px;display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:center}
+.hier b{font-family:"Chakra Petch",sans-serif;font-size:26px;color:var(--red);line-height:1}
+.hier span{font-weight:600}
+.hier small{display:block;color:var(--soft);font-weight:400;font-size:13px}
+@media(max-width:860px){.hier{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){.hier{grid-template-columns:minmax(0,1fr)}}
+.card h3{font-size:22px;overflow-wrap:anywhere}
+@media(max-width:900px){.staff{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){.staff{grid-template-columns:minmax(0,1fr)}.card{grid-template-columns:64px minmax(0,1fr);align-items:center;justify-items:stretch}}
+</style>
+<section class="band" id="staff" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
+  <h2>Le staff</h2>
+  <p class="lead" style="margin-top:14px">Une question, un souci ? Ouvre un ticket sur le Discord : le staff te répond directement dessus.</p>
+  <ol class="hier">
+    <li><b>1</b><span>Matriarche des poupées<small>Meneur</small></span></li>
+    <li><b>2</b><span>Alkarina<small>Bras droit</small></span></li>
+    <li><b>3</b><span>Gardien</span></li>
+    <li><b>4</b><span>Super Mule</span></li>
+  </ol>
+  <div class="staff" id="staffGrid"></div>
+  <p class="note">Rangs tels qu'affichés dans le panneau de guilde en jeu. La guilde a son hall frigostien.</p>
+</div></section>
+
+<style>
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:32px}
+.rule{background:var(--bg);padding:26px;display:grid;gap:10px;align-content:start}
+.rule b{font-family:"Chakra Petch",sans-serif;font-size:clamp(30px,4vw,44px);line-height:1;color:var(--red);white-space:nowrap}
+.rule p{color:var(--soft)}
+@media(max-width:860px){.rules{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="regles"><div class="wrap">
+  <h2>Les règles de la maison</h2>
+  <div class="rules">
+    <div class="rule"><b>50 000 k</b><h3>Contribution hebdomadaire</h3><p>Obligatoire chaque semaine. Elle finance les bonus de guilde et prépare les raids.</p></div>
+    <div class="rule"><b>14 jours</b><h3>Inactivité maximale</h3><p>Au-delà, c'est le kick, sauf si l'absence a été annoncée au staff ou sur le Discord.</p></div>
+    <div class="rule"><b>Pseudo</b><h3>Changement de nom</h3><p>Préviens le staff si tu changes de pseudo, pour qu'on puisse toujours te retrouver.</p></div>
+  </div>
+</div></section>
+
+<style>
+.cta{background:var(--red);color:#0b0c10}
+.cta .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+.cta h2{font-size:clamp(28px,4vw,46px)}
+.cta p{font-weight:600;max-width:48ch}
+.cta .go{display:inline-flex;align-items:center;min-height:48px;margin-top:16px;padding:12px 22px;background:#0b0c10;color:#eef0f5;text-decoration:none;font-weight:700}
+.cta .go:hover{background:#1a1d26}
+footer{padding:28px max(5vw,16px);color:var(--steel);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+</style>
+<style>
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.gal img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;border:1px solid var(--line)}
+@media(max-width:760px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){.gal{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="galerie" hidden><div class="wrap">
+  <h2>La galerie</h2>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section class="band cta"><div class="wrap">
+  <h2>Envie de rejoindre La Menace ?</h2>
+  <div><p>Passe sur le Discord, lis le règlement et ouvre un ticket de recrutement : le staff te répond directement sur ton ticket.</p>
+  <a class="go" href="https://discord.gg/6QFvc666xj">Rejoindre le Discord de La Menace</a></div>
+</div></section>
+<footer><div class="wrap">
+  <span>La Menace · Guilde niveau 20 · Serveur Dakal</span>
+  <span>Site de fans non officiel. Dofus est une marque d'Ankama.</span>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const ranks=[
+ ["Fossoyeur","Plus de 19 000 points de succès",1],
+ ["Dragon","Succès 6/6",1],
+ ["Douze","Tous les succès Dimensions",1],
+ ["Cauchemardesque","Succès « Un sommeil troublé »",1],
+ ["Psychopathe","Succès « En attendant le printemps »",1],
+ ["Boucher","Tous les succès monstres et donjons",0],
+ ["Vacancier","Tous les succès événements",0],
+ ["Menace","Succès de guilde « Missionnaire »",0],
+ ["Membre","Accordé le mardi qui suit ton arrivée, sans postuler",0],
+ ["À l'essai","Rôle par défaut à l'arrivée en guilde",0]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("ladder").innerHTML=ranks.map((r,i)=>`<div class="rk${r[2]?" top":""}"><span class="n">${String(i+1).padStart(2,"0")}</span><div><h3>${esc(r[0])}</h3><p>${esc(r[1])}</p></div></div>`).join("");
+
+const gal=document.getElementById("gal");let galN=0;
+for(let i=1;i<=9;i++){const im=new Image();im.alt="";im.onload=()=>{gal.appendChild(im);galN++;document.getElementById("galerie").hidden=false};im.src=`images/galerie-${i}.jpg`}
+const chest=[
+ ["Panoplie Prospection",1,"9 M"],
+ ["Compagnon Ténèbre (succès Chevaliers tourmentés)",1,"9 M"],
+ ["Panoplie Sagesse",2,"2 M"],
+ ["Bandeau de spiritueur",1,"800 k"],
+ ["Petit Chienchien noir",2,"600 k"],
+ ["Slip Iholo",2,"500 k"],
+ ["Fourbacoiffe",2,"50 k"],
+ ["Objets d'exploration Sufokia",6,"selon l'objet"]
+];
+const pass=[
+ ["Arbre de Mort","Duo","Evalinya","1,5 M","1 M"],
+ ["Oeil de Vortex","Donjon, Trio","Smashinyou","3 M","2,5 M"],
+ ["Défi du Chaloeil","Donjon, Liberté, Prudent, Trio","Atraksia","2,5 M","2 M"],
+ ["Manoir des Katrepat","Donjon, Duo, Prudent, Spécial","Smashinyou","2 M","1,5 M"],
+ ["Forgefroide de Missiz Frizz","Duo, Nomade, Spécial","Evalinya","2 M","1,5 M"],
+ ["Forgefroide de Missiz Frizz","Donjon, Duo, Nomade, Spécial","Smashinyou","2 M","1,5 M"],
+ ["Chambre de Tal Kasha","Duo","Evalinya","2 M","1,5 M"],
+ ["Tour de Solar","Duo, Versatile","Isithwebuli","1,8 M","1,5 M"],
+ ["Aquadome de Merkator","Dernier, Donjon, Duo, Mystique","Smashinyou","1,5 M","1 M"],
+ ["Temple de Koutoulou","Donjon","Smashinyou","1,5 M","1 M"],
+ ["Temple de Koutoulou","Donjon, Duo, Prudent","Smashinyou","1,5 M","1 M"],
+ ["Palais de Dantinea","Dernier, Duo, Spécial","Evalinya","1,5 M","1 M"],
+ ["Palais de Dantinea","Dernier, Donjon, Duo, Spécial","Smashinyou","1,5 M","1 M"],
+ ["Vaisseau du Capitaine Meno","Duo, Prudent","Oune","1,5 M","1 M"],
+ ["Vaisseau du Capitaine Meno","Donjon, Duo, Prudent","Smashinyou","1,5 M","1 M"],
+ ["Vaisseau du Capitaine Meno","Duo","Oune","1 M","750 k"]
+];
+const norm=t=>String(t).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const kam=t=>{const m=String(t).replace(",",".").match(/([\d.]+)\s*([mk])/i);return m?parseFloat(m[1])*(m[2].toLowerCase()==="m"?1e6:1e3):0};
+const fmt=v=>v>=1e6?(v/1e6).toLocaleString("fr-FR",{maximumFractionDigits:1})+" M":Math.round(v/1e3)+" k";
+const P0=pass.length;const P=pass.map(p=>({d:p[0],tags:p[1].split(", "),sx:p[1],who:p[2],ho:kam(p[3]),gu:kam(p[4]),key:norm(p.join(" "))}));
+const allTags=[...new Set(P.flatMap(p=>p.tags))].sort((a,b)=>a.localeCompare(b,"fr"));
+const allWho=[...new Set(P.flatMap(p=>p.who.split(", ")))].sort((a,b)=>a.localeCompare(b,"fr"));
+const $pstat=document.getElementById("pstat");if($pstat)$pstat.textContent=`${new Set(pass.map(p=>p[0])).size} donjons, ${pass.length} formules de succès`;
+const steps=[5e5,75e4,1e6,15e5,2e6,25e5,3e6,35e5,4e6,45e5,Infinity];
+const $=id=>document.getElementById(id);
+const fq=$("fq"),fp=$("fp"),fs=$("fs"),fb=$("fb"),fg=$("fg"),fc=$("fc");
+fp.innerHTML+=allWho.map(w=>`<option>${esc(w)}</option>`).join("");
+fc.innerHTML=allTags.map(t=>`<button type="button" class="chip" aria-pressed="false" data-t="${esc(t)}">${esc(t)}</button>`).join("");
+const sel=new Set();
+let pickD="";
+const sug=$("fsug"),pk=$("fpk");let sugItems=[],sugI=-1;
+const dungeons=[...new Set(P.map(p=>p.d))];
+const minOf=d=>Math.min(...P.filter(p=>p.d===d).map(p=>fg.checked?p.gu:p.ho));
+const openSug=on=>{sug.hidden=!on;fq.setAttribute("aria-expanded",on)};
+const showSug=()=>{
+ const q=norm(fq.value.trim());if(!q){openSug(false);return}
+ const ws=q.split(/\s+/);const m=t=>ws.every(w=>norm(t).includes(w));
+ sugItems=[...dungeons.filter(m).map(d=>({k:"d",v:d,lab:"Donjon",sub:`dès ${fmt(minOf(d))}`})),...allWho.filter(m).map(w=>({k:"p",v:w,lab:"Passeur",sub:`${P.filter(p=>p.who.split(", ").includes(w)).length} formules`})),...allTags.filter(m).map(t=>({k:"t",v:t,lab:"Succès",sub:`${new Set(P.filter(p=>p.tags.includes(t)).map(p=>p.d)).size} donjons`}))].slice(0,8);
+ sugI=sugItems.length?0:-1;
+ sug.innerHTML=sugItems.length?sugItems.map((it,i)=>`<li role="option" id="sg${i}" aria-selected="${i===sugI}" data-i="${i}"><span>${esc(it.v)}<small>${esc(it.sub)}</small></span><em>${it.lab}</em></li>`).join(""):`<li aria-disabled="true"><span>Aucun résultat pour « ${esc(fq.value.trim())} »</span></li>`;
+ openSug(true);
+};
+const choose=it=>{if(!it)return;if(it.k==="d")pickD=it.v;else if(it.k==="p")fp.value=it.v;else{sel.add(it.v);const c=fc.querySelector(`.chip[data-t="${CSS.escape(it.v)}"]`);if(c)c.setAttribute("aria-pressed","true")}fq.value="";openSug(false);run()};
+const run=()=>{
+ const who=fp.value,max=steps[+fb.value],guild=fg.checked;
+ $("fbv").textContent=max===Infinity?"illimité":fmt(max);
+ const pr=p=>guild?p.gu:p.ho;
+ let r=P.filter(p=>(!pickD||p.d===pickD)&&(!who||p.who.split(", ").includes(who))&&[...sel].every(t=>p.tags.includes(t))&&pr(p)<=max);
+ const groups={};r.forEach(p=>(groups[p.d]=groups[p.d]||[]).push(p));
+ let ds=Object.keys(groups);ds.forEach(d=>groups[d].sort((a,b)=>pr(a)-pr(b)));
+ const mn=d=>pr(groups[d][0]);
+ ds.sort(fs.value==="az"?(a,b)=>a.localeCompare(b,"fr"):fs.value==="pd"?(a,b)=>Math.max(...groups[b].map(pr))-Math.max(...groups[a].map(pr)):(a,b)=>mn(a)-mn(b));
+ $("fn").innerHTML=r.length?`<b>${ds.length}</b> donjon${ds.length>1?"s":""}, <b>${r.length}</b> formule${r.length>1?"s":""} sur ${P.length}`:"";
+ $("fe").hidden=r.length>0;
+ pk.innerHTML=[pickD&&`<button type="button" class="pill" data-x="d">${esc(pickD)}<i>×</i></button>`,who&&`<button type="button" class="pill" data-x="p">Passeur : ${esc(who)}<i>×</i></button>`,...[...sel].map(t=>`<button type="button" class="pill" data-x="t" data-t="${esc(t)}">${esc(t)}<i>×</i></button>`)].filter(Boolean).join("");
+ $("passRows").innerHTML=ds.map(d=>`<article class="dcard"><header><h3>${esc(d)}</h3><small>dès <b>${fmt(mn(d))}</b></small></header>${groups[d].map(p=>`<div class="fx"><div class="tg">${p.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div><div class="ln"><span class="who">avec <b>${esc(p.who)}</b></span><span class="pr">${guild?`<s>${fmt(p.ho)} hors guilde</s><b>${fmt(p.gu)}</b>`:`<s>${fmt(p.gu)} en guilde</s><b class="off">${fmt(p.ho)}</b>`}</span></div></div>`).join("")}</article>`).join("");
+};
+fq.addEventListener("input",showSug);fq.addEventListener("focus",showSug);
+fq.addEventListener("keydown",e=>{if(sug.hidden)return;if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(!sugItems.length)return;sugI=(sugI+(e.key==="ArrowDown"?1:-1)+sugItems.length)%sugItems.length;sug.querySelectorAll("li").forEach((li,i)=>li.setAttribute("aria-selected",i===sugI));fq.setAttribute("aria-activedescendant","sg"+sugI)}else if(e.key==="Enter"){e.preventDefault();choose(sugItems[sugI])}else if(e.key==="Escape"){openSug(false)}});
+sug.addEventListener("mousedown",e=>{const li=e.target.closest("li[data-i]");if(li){e.preventDefault();choose(sugItems[+li.dataset.i])}});
+fq.addEventListener("blur",()=>setTimeout(()=>openSug(false),120));
+pk.addEventListener("click",e=>{const b=e.target.closest(".pill");if(!b)return;if(b.dataset.x==="d")pickD="";else if(b.dataset.x==="p")fp.value="";else{sel.delete(b.dataset.t);const c=fc.querySelector(`.chip[data-t="${CSS.escape(b.dataset.t)}"]`);if(c)c.setAttribute("aria-pressed","false")}run()});
+[fp,fs,fb,fg].forEach(el=>el.addEventListener("input",run));
+fc.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const t=b.dataset.t;sel.has(t)?sel.delete(t):sel.add(t);b.setAttribute("aria-pressed",sel.has(t));run()});
+$("fr").addEventListener("click",()=>{fq.value="";pickD="";fp.value="";fs.value="pa";fb.value=10;fg.checked=true;sel.clear();fc.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed","false"));openSug(false);run()});
+run();
+document.getElementById("chestRows").innerHTML=chest.map(c=>`<tr><td>${esc(c[0])}</td><td>${c[1]}</td><td>${esc(c[2])}</td></tr>`).join("");
+
+const staff=[
+ ["Juduwax","Meneur","#e8c35a"],
+ ["Katarinabluu","Bras droit","#e8e2c8"],
+ ["Anthonin","Gardien","#23d5c4"],
+ ["Sad-Daj","Gardien","#23d5c4"],
+ ["Ban","Gardien","#23d5c4"],
+ ["Sekai-No-Owari","Gardien","#23d5c4"],
+ ["Dyloo","Gardien","#23d5c4"],
+ ["Smashinyou","Gardien","#23d5c4"]
+];
+document.getElementById("staffGrid").innerHTML=staff.map(s=>`<div class="card"><div class="av" style="background:${s[2]}">${esc(s[0][0])}</div><div><h3>${esc(s[0])}</h3><p class="role">${esc(s[1])}</p></div></div>`).join("");
+
+const fig=document.getElementById("fig"),cv=document.getElementById("c");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(window.THREE){
+ try{
+  const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputEncoding=THREE.sRGBEncoding;
+  const scene=new THREE.Scene();
+  const cam=new THREE.PerspectiveCamera(35,1,.1,100);cam.position.set(0,0,9);
+  scene.add(new THREE.AmbientLight(0xffffff,.35));
+  const key=new THREE.DirectionalLight(0xffffff,1.1);key.position.set(4,5,6);scene.add(key);
+  const rim=new THREE.PointLight(0x23d5c4,2.2,20);rim.position.set(-4,-1,3);scene.add(rim);
+  const group=new THREE.Group();scene.add(group);
+  const tex=new THREE.TextureLoader().load("logo.webp",()=>{});tex.anisotropy=4;tex.encoding=THREE.sRGBEncoding;
+  const disc=new THREE.Mesh(new THREE.CylinderGeometry(2.1,2.1,.28,96),new THREE.MeshStandardMaterial({color:0x1a1d26,metalness:.85,roughness:.3}));
+  disc.rotation.x=Math.PI/2;group.add(disc);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(2.12,.07,16,120),new THREE.MeshStandardMaterial({color:0x23d5c4,emissive:0x0a4a44,metalness:.5,roughness:.35}));
+  ring.position.z=.15;group.add(ring);
+  const ring2=ring.clone();ring2.position.z=-.15;group.add(ring2);
+  const faceMat=new THREE.MeshBasicMaterial({map:tex,transparent:true});
+  const front=new THREE.Mesh(new THREE.CircleGeometry(2.02,96),faceMat);front.position.z=.145;group.add(front);
+  const back=new THREE.Mesh(new THREE.CircleGeometry(2.02,96),faceMat);back.position.z=-.145;back.rotation.y=Math.PI;group.add(back);
+  const shards=[];let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+  const glowTex=(()=>{const c=document.createElement("canvas");c.width=c.height=128;const g=c.getContext("2d");const gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,"rgba(255,255,255,1)");gr.addColorStop(.18,"rgba(255,255,255,.85)");gr.addColorStop(.45,"rgba(255,255,255,.25)");gr.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=gr;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)})();
+  const dreamCols=[0x23d5c4,0x7ff5ea,0xb9a6ff,0xe8e2c8,0x5ec8ff];
+  const hero=document.getElementById("top"),bgc=document.getElementById("bg");
+  const r2=new THREE.WebGLRenderer({canvas:bgc,antialias:false,alpha:true});r2.setPixelRatio(Math.min(devicePixelRatio,1.5));
+  const scene2=new THREE.Scene(),cam2=new THREE.PerspectiveCamera(50,1,.1,100);cam2.position.z=10;
+  let halfW=8,halfH=5,tokX=0,tokY=0;
+  for(let i=0;i<110;i++){const mat=new THREE.SpriteMaterial({map:glowTex,color:dreamCols[i%dreamCols.length],transparent:true,opacity:.6,blending:THREE.AdditiveBlending,depthWrite:false});const sp=new THREE.Sprite(mat);const z=-rnd()*7;const sz=(.15+rnd()*.6)*(1+(-z)*.12);sp.scale.set(sz,sz,1);sp.userData={nx:rnd()*2-1,ny:rnd()*2-1,z,v:.02+rnd()*.05,b:.4+rnd()*.8,tw:rnd()*6,sz,sw:.2+rnd()*.6};scene2.add(sp);shards.push(sp)}
+  const mist=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0x23d5c4,transparent:true,opacity:.18,blending:THREE.AdditiveBlending,depthWrite:false}));mist.scale.set(10,10,1);mist.position.z=-1;scene2.add(mist);
+  const size2=()=>{const w=hero.clientWidth,h=hero.clientHeight;r2.setSize(w,h,false);cam2.aspect=w/h;cam2.updateProjectionMatrix();halfH=Math.tan(THREE.MathUtils.degToRad(25))*10;halfW=halfH*cam2.aspect;const hb=hero.getBoundingClientRect(),fb=fig.getBoundingClientRect();tokX=((fb.left+fb.width/2-hb.left)/w*2-1)*halfW;tokY=-((fb.top+fb.height/2-hb.top)/h*2-1)*halfH;mist.position.x=tokX;mist.position.y=tokY;const pxR=2.1/(Math.tan(THREE.MathUtils.degToRad(cam.fov/2))*cam.position.z)*(fig.clientHeight/2);haloG.position.set(tokX,tokY,0);haloG.scale.setScalar(pxR*halfH/(h/2)/2.1)};
+  const halos=[];const haloG=new THREE.Group();scene2.add(haloG);
+  for(let i=0;i<3;i++){const h=new THREE.Mesh(new THREE.TorusGeometry(2.45+i*.28,.012+i*.004,8,160),new THREE.MeshBasicMaterial({color:[0x23d5c4,0xb9a6ff,0x7ff5ea][i],transparent:true,opacity:.28-i*.06,blending:THREE.AdditiveBlending,depthWrite:false}));h.userData={rx:.4+i*.5,ry:.3+i*.25,s:.15+i*.07};haloG.add(h);halos.push(h)}
+  const ro2=new ResizeObserver(size2);ro2.observe(hero);ro2.observe(fig);size2();
+  const size=()=>{const w=fig.clientWidth,h=fig.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;const vh=Math.tan(THREE.MathUtils.degToRad(cam.fov/2));cam.position.z=Math.max(8.5,2.75/vh/Math.min(1,cam.aspect));cam.updateProjectionMatrix()};
+  const ro=new ResizeObserver(size);ro.observe(fig);size();
+  document.getElementById("fallback").style.display="none";
+  let prog=0;
+  const onScroll=()=>{const max=document.documentElement.scrollHeight-innerHeight;prog=max>0?scrollY/max:0};
+  addEventListener("scroll",onScroll,{passive:true});onScroll();
+  const clock=new THREE.Clock();
+  const hint=document.getElementById("hint");
+  let spinY=0,spinX=0,velY=0,velX=0,drag=false,lx=0,ly=0,lt=0,shT=0,moved=0;
+  const MAXV=.9;
+  cv.addEventListener("pointerdown",e=>{drag=true;moved=0;lx=e.clientX;ly=e.clientY;lt=performance.now();velY=velX=0;try{cv.setPointerCapture(e.pointerId)}catch(_){};fig.classList.add("grab")});
+  cv.addEventListener("pointermove",e=>{
+   if(!drag)return;
+   const now=performance.now(),dt=Math.max(4,now-lt),dx=e.clientX-lx,dy=e.clientY-ly,k=.011;
+   spinY+=dx*k;spinX=Math.max(-.9,Math.min(.9,spinX+dy*k*.5));
+   velY=Math.max(-MAXV,Math.min(MAXV,dx*k/dt*16.7));velX=dy*k*.5/dt*16.7;
+   moved+=Math.abs(dx)+Math.abs(dy);lx=e.clientX;ly=e.clientY;lt=now;
+  });
+  const up=()=>{if(!drag)return;drag=false;fig.classList.remove("grab");if(performance.now()-lt>140){velY=0;velX=0}};
+  cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);cv.addEventListener("lostpointercapture",up);
+  let shown=-1;
+  const frame=()=>{
+   const dl=Math.min(clock.getDelta(),.05),f=dl*60,t=reduce?0:clock.elapsedTime;
+   if(!drag){spinY+=velY*f;velY*=Math.pow(.994,f);if(Math.abs(velY)<.0004)velY=0;spinX+=velX*f;velX*=Math.pow(.9,f);spinX*=Math.pow(.95,f)}
+   const calm=1/(1+Math.abs(velY)*40);
+   group.rotation.y=spinY+prog*Math.PI*2+Math.sin(t*.5)*.35*calm;
+   group.rotation.x=spinX+Math.sin(t*.3)*.08*calm;
+   group.position.y=Math.sin(t*.8)*.08;
+   shT+=dl*(reduce?0:1)+Math.abs(velY)*f*.4;
+   const spread=1+prog*.8+Math.min(Math.abs(velY)*1.2,.6);
+   const boost=1+Math.min(Math.abs(velY)*25,12);
+   shards.forEach(o=>{const d=o.userData;d.ny+=d.v*dl*boost*.5;if(d.ny>1.15){d.ny=-1.15;d.nx=rnd()*2-1}const k=1+(-d.z)*.1;const sw=Math.sin(shT*d.b+d.tw)*d.sw;o.position.set(d.nx*halfW*k+sw+Math.sign(velY||1)*Math.min(Math.abs(velY)*3,1.5)*Math.sin(d.ny*3),d.ny*halfH*k,d.z);const tw=.5+.5*Math.sin(shT*1.7+d.tw);o.material.opacity=(.2+.5*tw)*Math.max(0,1-Math.max(0,(Math.abs(d.ny)-.9)*6));const z=d.sz*(.8+.4*tw);o.scale.set(z,z,1)});
+   halos.forEach((h,i)=>{const d=h.userData;h.rotation.x=Math.PI/2+Math.sin(shT*d.s+i)*d.rx;h.rotation.y=shT*d.s*1.3+i;h.scale.setScalar(spread*.95)});
+   mist.material.opacity=.14+.06*Math.sin(shT*.8)+Math.min(Math.abs(velY)*.4,.15);
+   if(moved>20&&shown<0){shown=1;hint.style.opacity="0"}
+   r2.render(scene2,cam2);
+   r.render(scene,cam);
+   requestAnimationFrame(frame);
+  };
+  frame();
+ }catch(e){cv.style.display="none"}
+}else{cv.style.display="none"}
+}
+</script>
+</body>
+</html>
